@@ -16,7 +16,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
       - name: Install (versions shipped with Home Assistant)
@@ -25,7 +25,7 @@ jobs:
         run: |
           python scripts/bench.py --json bench.json | tee bench.txt
           { echo '### ${{ matrix.runner }}'; echo '```'; cat bench.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bench-${{ matrix.runner }}
           path: bench.json
