@@ -7,6 +7,7 @@ injected into the intent dispatch.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -14,6 +15,26 @@ from typing import Any
 # pylint: disable=import-error
 from hassil.intents import Intents, SlotList
 from hassil.recognize import recognize_all
+
+
+# Speech-to-text often glues the German verb "schalt(e)" onto the next word
+# ("Schaltterrasse ein", "Schaltewohnzimmer aus"). Only used as a retry when the
+# text as heard does not match; real words (Schalter, schaltet, Schaltung,
+# Schaltjahr ...) are left alone.
+_GLUED_SCHALT = re.compile(
+    r"^(\s*)(schalte|schalt)"
+    r"(?!(?:er|ers|ern|et|en|est|st|ung|ungen|jahr|plan|kreis|kasten|uhr|zentrale)\b)"
+    r"(?=[a-zäöüß]{3,})",
+    re.IGNORECASE,
+)
+
+
+def deglue(text: str) -> str | None:
+    """Return ``text`` with a glued leading "schalt(e)" split off, or ``None``."""
+    if not text:
+        return None
+    fixed = _GLUED_SCHALT.sub(r"\1\2 ", text, count=1)
+    return fixed if fixed != text else None
 
 
 @dataclass(slots=True)
@@ -42,15 +63,19 @@ class MultilangMatcher:
     ) -> set[str]:
         """Every intent any language recognises for ``text`` (for checks)."""
         found: set[str] = set()
-        for lang in self._order(hint_lang):
-            intents = self._by_lang.get(lang)
-            if intents is None:
-                continue
-            try:
-                for result in recognize_all(text, intents, slot_lists=slot_lists):
-                    found.add(result.intent.name)
-            except Exception:  # noqa: BLE001
-                continue
+        variants = [text] + [v for v in [deglue(text)] if v]
+        for variant in variants:
+            for lang in self._order(hint_lang):
+                intents = self._by_lang.get(lang)
+                if intents is None:
+                    continue
+                try:
+                    for result in recognize_all(variant, intents, slot_lists=slot_lists):
+                        found.add(result.intent.name)
+                except Exception:  # noqa: BLE001
+                    continue
+            if found:
+                break
         return found
 
     def static_slot_lists(self) -> dict[str, SlotList]:
@@ -83,6 +108,20 @@ class MultilangMatcher:
         if not text or not text.strip():
             return None
 
+        result = self._match_once(text, hint_lang, slot_lists)
+        if result is None:
+            fixed = deglue(text)
+            if fixed is not None:
+                result = self._match_once(fixed, hint_lang, slot_lists)
+        return result
+
+    def _match_once(
+        self,
+        text: str,
+        hint_lang: str | None,
+        slot_lists: dict[str, SlotList] | None,
+    ) -> MatchResult | None:
+        """One pass over all languages, hint-language first."""
         for lang in self._order(hint_lang):
             intents = self._by_lang.get(lang)
             if intents is None:
