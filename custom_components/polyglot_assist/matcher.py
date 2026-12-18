@@ -29,6 +29,32 @@ _GLUED_SCHALT = re.compile(
 )
 
 
+# Phone assistants (and sometimes a satellite) pass the wake phrase on as part
+# of the text ("Okay Nabu, Küche hundert Prozent"). Only used as a retry.
+_WAKE_PREFIX = re.compile(
+    r"^\s*(?:o\.?\s?k\.?(?:ay)?|okay|hey|hi)[\s,]+(?:nabu|jarvis)\b[\s,.!?:;-]*",
+    re.IGNORECASE,
+)
+
+
+def strip_wake(text: str) -> str | None:
+    """Return ``text`` without a leading wake phrase, or ``None``."""
+    if not text:
+        return None
+    fixed = _WAKE_PREFIX.sub("", text, count=1)
+    return fixed if fixed != text and fixed.strip() else None
+
+
+def retry_variants(text: str) -> list[str]:
+    """Corrected variants of ``text`` to try when it does not match as heard."""
+    out: list[str] = []
+    base = strip_wake(text)
+    for cand in (base, deglue(text), deglue(base) if base else None):
+        if cand and cand != text and cand not in out:
+            out.append(cand)
+    return out
+
+
 def deglue(text: str) -> str | None:
     """Return ``text`` with a glued leading "schalt(e)" split off, or ``None``."""
     if not text:
@@ -63,7 +89,7 @@ class MultilangMatcher:
     ) -> set[str]:
         """Every intent any language recognises for ``text`` (for checks)."""
         found: set[str] = set()
-        variants = [text] + [v for v in [deglue(text)] if v]
+        variants = [text, *retry_variants(text)]
         for variant in variants:
             for lang in self._order(hint_lang):
                 intents = self._by_lang.get(lang)
@@ -110,9 +136,10 @@ class MultilangMatcher:
 
         result = self._match_once(text, hint_lang, slot_lists)
         if result is None:
-            fixed = deglue(text)
-            if fixed is not None:
+            for fixed in retry_variants(text):
                 result = self._match_once(fixed, hint_lang, slot_lists)
+                if result is not None:
+                    break
         return result
 
     def _match_once(
