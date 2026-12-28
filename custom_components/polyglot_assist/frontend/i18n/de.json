@@ -53,7 +53,8 @@
     "tonedesign": "So klingt die Quittung nach einem erfolgreichen Befehl. Klassisch ist der bisherige Ton. Gestalten: Anzahl, Verlauf, Art, Tonhöhe, Klang. Oder ein eigener Ton per Datei oder Aufnahme.",
     "monreview": "Sprachunabhängig: Die KI liest Gespräche, in denen du kurz nach einer Aktion nochmal etwas gesagt hast, und erkennt Korrekturen wie „Das stimmt nicht, das Bett ist auch aus“. Vorschläge daraus sind immer markiert und gehen nur im Panel – nie per Sprache.",
     "answered": "Was gesprochen wird, wenn der Befehl erkannt wurde – je Sprache, aus Text und aktuellen Werten. Kommt die Antwort noch aus einer YAML-Datei, übernimmt Polyglot sie zum Bearbeiten.",
-    "checkaitask": "Die Sprachprüfung fragt diese KI-Aufgabe, ob sie eine Sprache kann. Das soll die KI sein, die im Sprachassistenten antwortet – nicht die KI für Vorschläge. Leer: die KI-Aufgabe ohne Werkzeuge aus derselben Integration (und mit demselben Modell) wie dein KI-Assistent für alles Übrige."
+    "checkaitask": "Die Sprachprüfung fragt diese KI-Aufgabe, ob sie eine Sprache kann. Das soll die KI sein, die im Sprachassistenten antwortet – nicht die KI für Vorschläge. Leer: die KI-Aufgabe ohne Werkzeuge aus derselben Integration (und mit demselben Modell) wie dein KI-Assistent für alles Übrige.",
+    "nudge": "Manche Modelle melden Erfolg, ohne etwas zu schalten – bei einer wiederholten oder korrigierten Bitte („ich sagte Weiß“), aber auch bei bloßen Aussagen („Ich bin wieder zu Hause“) oder verhörten Sätzen. Polyglot hängt deshalb an jeden Satz, der an den KI-Assistenten geht, einen kurzen Hinweis: Schaltwünsche immer mit einem Werkzeug ausführen, Aussagen, Fragen und Smalltalk brauchen keins, und frühere eigene Behauptungen nicht wiederholen. Im Verlauf bleibt nur dein eigener Satz. Kostet etwa 90 Token, keine spürbare Zeit."
   },
   "kinds": {
     "new": "neu",
@@ -304,7 +305,10 @@
     "check_ai_task": "KI für die Sprachprüfung (die antwortende KI)",
     "check_ai_task_auto": "– automatisch: {name} –",
     "check_ai_task_auto_none": "– automatisch (keine gefunden) –",
-    "check_ai_task_hint_none": "Zu deinem KI-Assistenten für alles Übrige gibt es keine KI-Aufgabe ohne Werkzeuge. Wähle eine, die dasselbe Modell nutzt – sonst prüft die Sprachprüfung die falsche KI."
+    "check_ai_task_hint_none": "Zu deinem KI-Assistenten für alles Übrige gibt es keine KI-Aufgabe ohne Werkzeuge. Wähle eine, die dasselbe Modell nutzt – sonst prüft die Sprachprüfung die falsche KI.",
+    "nudge": "Hinweis gegen Schein-Erfolge",
+    "nudge_label": "Hinweis gegen Schein-Erfolge",
+    "nudge_hint": "Bei jedem Satz an die KI erinnert Polyglot, Schaltwünsche mit einem Werkzeug auszuführen und nichts Erledigtes zu erfinden (kein Zeitverlust)."
   },
   "messages": {
     "saved": "Gespeichert.",

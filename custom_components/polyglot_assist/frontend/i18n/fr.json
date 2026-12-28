@@ -53,7 +53,8 @@
     "tonedesign": "Comment une commande réussie est confirmée. Classique est le son utilisé jusqu'ici. Créer : nombre, direction, style, hauteur, timbre. Ou ton propre son, par fichier ou enregistrement.",
     "monreview": "Indépendant de la langue : l'IA lit les conversations où tu as reparlé juste après une action et reconnaît des corrections comme « Ce n'est pas juste, le lit s'est éteint aussi ». Les suggestions qui en résultent sont toujours signalées et ne s'acceptent que dans le panneau – jamais à la voix.",
     "answered": "Ce qui est dit quand la commande est reconnue – par langue, à partir de texte et de valeurs actuelles. Si la réponse vient encore d'un fichier YAML, Polyglot la reprend pour la modifier.",
-    "checkaitask": "La vérification des langues demande à cette tâche IA si elle maîtrise une langue. Ce doit être l’IA qui répond dans ton assistant vocal – pas l’IA des suggestions. Vide : la tâche IA sans outils de la même intégration (et du même modèle) que ton assistant IA de repli."
+    "checkaitask": "La vérification des langues demande à cette tâche IA si elle maîtrise une langue. Ce doit être l’IA qui répond dans ton assistant vocal – pas l’IA des suggestions. Vide : la tâche IA sans outils de la même intégration (et du même modèle) que ton assistant IA de repli.",
+    "nudge": "Certains modèles annoncent un succès sans rien commander – pour une demande répétée ou corrigée (« j’ai dit blanc »), mais aussi pour une simple affirmation (« je suis rentré ») ou une phrase mal comprise. Polyglot ajoute donc une courte note à chaque phrase transmise à l’assistant IA : une demande de commande passe toujours par un outil, les affirmations, questions et bavardages n’en ont pas besoin, et ses propres affirmations antérieures ne doivent pas être répétées. L’historique ne garde que ta propre phrase. Environ 90 jetons, sans délai perceptible."
   },
   "kinds": {
     "new": "ajout",
@@ -304,7 +305,10 @@
     "check_ai_task": "IA pour la vérification des langues (l’IA qui répond)",
     "check_ai_task_auto": "– automatique : {name} –",
     "check_ai_task_auto_none": "– automatique (aucune trouvée) –",
-    "check_ai_task_hint_none": "Ton assistant IA de repli n’a pas de tâche IA sans outils dans son intégration. Choisis-en une qui utilise le même modèle – sinon la vérification teste la mauvaise IA."
+    "check_ai_task_hint_none": "Ton assistant IA de repli n’a pas de tâche IA sans outils dans son intégration. Choisis-en une qui utilise le même modèle – sinon la vérification teste la mauvaise IA.",
+    "nudge": "Indication contre les faux succès",
+    "nudge_label": "Indication contre les faux succès",
+    "nudge_hint": "À chaque phrase envoyée à l’IA, Polyglot lui rappelle d’exécuter les commandes avec un outil et de ne jamais inventer une action faite (sans délai)."
   },
   "messages": {
     "saved": "Enregistré.",
